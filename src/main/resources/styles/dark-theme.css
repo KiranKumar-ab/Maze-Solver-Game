@@ -1,0 +1,46 @@
+.root {
+    -fx-base: #1a1a2e;
+    -fx-background: #1a1a2e;
+    -fx-control-inner-background: #0f3460;
+}
+
+.button {
+    -fx-background-color: #4361ee;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-padding: 10px 20px;
+    -fx-background-radius: 5px;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #3a0ca3;
+}
+
+.label {
+    -fx-text-fill: #f8f9fa;
+}
+
+.text-field, .text-area {
+    -fx-background-color: #0f3460;
+    -fx-text-fill: #f8f9fa;
+    -fx-prompt-text-fill: #adb5bd;
+}
+
+.combo-box {
+    -fx-background-color: #0f3460;
+    -fx-text-fill: #f8f9fa;
+}
+
+.spinner {
+    -fx-background-color: #0f3460;
+}
+
+.scroll-pane {
+    -fx-background-color: #1a1a2e;
+    -fx-background: #1a1a2e;
+}
+
+.separator {
+    -fx-background-color: #16213e;
+}
