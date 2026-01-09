@@ -1,6 +1,8 @@
 package com.mazesolver.util;
 
-import com.mazesolver.model.*;
+import com.mazesolver.model.Maze;
+import com.mazesolver.model.Cell;
+import com.mazesolver.model.Position;
 import java.io.*;
 import java.nio.file.*;
 import java.util.*;
@@ -14,10 +16,10 @@ public class MazeFileHandler {
      * Save maze to file
      */
     public static void saveMaze(Maze maze, String filename) throws IOException {
-        Path dir = Paths.get(Constants.MAZES_DIR);
+        java.nio.file.Path dir = Paths.get(Constants.MAZES_DIR);
         Files.createDirectories(dir);
         
-        Path filepath = dir.resolve(filename);
+        java.nio.file.Path filepath = dir.resolve(filename);
         
         try (BufferedWriter writer = Files.newBufferedWriter(filepath)) {
             writer.write("rows=" + maze.getRows());
@@ -51,7 +53,7 @@ public class MazeFileHandler {
      * Load maze from file
      */
     public static Maze loadMaze(String filename) throws IOException {
-        Path filepath = Paths.get(Constants.MAZES_DIR, filename);
+        java.nio.file.Path filepath = Paths.get(Constants.MAZES_DIR, filename);
         
         if (!Files.exists(filepath)) {
             throw new FileNotFoundException("Maze file not found: " + filename);
@@ -96,7 +98,7 @@ public class MazeFileHandler {
      * List all saved maze files
      */
     public static List<String> listMazeFiles() throws IOException {
-        Path dir = Paths.get(Constants.MAZES_DIR);
+        java.nio.file.Path dir = Paths.get(Constants.MAZES_DIR);
         
         if (!Files.exists(dir)) {
             return new ArrayList<>();
@@ -115,7 +117,7 @@ public class MazeFileHandler {
      * Check if maze file exists
      */
     public static boolean mazeExists(String filename) {
-        Path filepath = Paths.get(Constants.MAZES_DIR, filename);
+        java.nio.file.Path filepath = Paths.get(Constants.MAZES_DIR, filename);
         return Files.exists(filepath);
     }
     
@@ -123,7 +125,7 @@ public class MazeFileHandler {
      * Delete maze file
      */
     public static boolean deleteMaze(String filename) throws IOException {
-        Path filepath = Paths.get(Constants.MAZES_DIR, filename);
+        java.nio.file.Path filepath = Paths.get(Constants.MAZES_DIR, filename);
         return Files.deleteIfExists(filepath);
     }
 }

@@ -18,7 +18,7 @@ public class ScoreManager {
      * Load all scores from file
      */
     public static List<UserScore> loadScores() {
-        Path filepath = Paths.get(Constants.SCORES_FILE);
+        java.nio.file.Path filepath = Paths.get(Constants.SCORES_FILE);
         
         if (!Files.exists(filepath)) {
             return new ArrayList<>();
@@ -58,7 +58,7 @@ public class ScoreManager {
      * Save scores to file
      */
     public static void saveScores(List<UserScore> scores) {
-        Path filepath = Paths.get(Constants.SCORES_FILE);
+        java.nio.file.Path filepath = Paths.get(Constants.SCORES_FILE);
         
         try {
             Files.createDirectories(filepath.getParent());
