@@ -15,6 +15,7 @@ com/mazesolver/routing/OSPFNode.class
 com/mazesolver/view/MazeRenderer.class
 com/mazesolver/util/Constants.class
 com/mazesolver/algorithm/BFSAlgorithm.class
+com/mazesolver/MazeApplication.class
 com/mazesolver/controller/GameController.class
 com/mazesolver/algorithm/AStarAlgorithm.class
 com/mazesolver/algorithm/RIPAlgorithm.class

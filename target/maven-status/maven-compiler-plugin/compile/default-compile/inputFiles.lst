@@ -19,6 +19,7 @@
 /home/kiran/Documents/Java/maze-solver-game/src/main/java/com/mazesolver/algorithm/AlgorithmFactory.java
 /home/kiran/Documents/Java/maze-solver-game/src/main/java/com/mazesolver/routing/OSPFNode.java
 /home/kiran/Documents/Java/maze-solver-game/src/main/java/com/mazesolver/model/UserScore.java
+/home/kiran/Documents/Java/maze-solver-game/src/main/java/com/mazesolver/MazeApplication.java
 /home/kiran/Documents/Java/maze-solver-game/src/main/java/com/mazesolver/algorithm/DFSAlgorithm.java
 /home/kiran/Documents/Java/maze-solver-game/src/main/java/com/mazesolver/generator/RecursiveBacktracker.java
 /home/kiran/Documents/Java/maze-solver-game/src/main/java/com/mazesolver/model/Player.java
