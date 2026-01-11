@@ -48,16 +48,27 @@ public class GameController {
         
         this.view = createView();
         setupKeyboardControls();
-        startGameLoop();
+        
+        System.out.println("GameController initialized");
+        System.out.println("Maze size: " + mazeSize + "x" + mazeSize);
+        System.out.println("Start position: " + maze.getStartPosition());
+        System.out.println("Game state: " + gameState.getCurrentState());
     }
     
     private BorderPane createView() {
         BorderPane root = new BorderPane();
         root.setStyle("-fx-background-color: " + toHex(ColorScheme.BACKGROUND));
         
-        // Center: Maze canvas
-        ScrollPane scrollPane = new ScrollPane(mazeCanvas);
+        // Center: Maze canvas in a StackPane for better focus handling
+        StackPane canvasContainer = new StackPane(mazeCanvas);
+        canvasContainer.setStyle("-fx-background-color: " + toHex(ColorScheme.BACKGROUND));
+        
+        ScrollPane scrollPane = new ScrollPane(canvasContainer);
         scrollPane.setStyle("-fx-background: " + toHex(ColorScheme.BACKGROUND));
+        scrollPane.setFocusTraversable(false);
+        scrollPane.setFitToWidth(true);
+        scrollPane.setFitToHeight(true);
+        
         root.setCenter(scrollPane);
         
         // Top: Game info
@@ -90,6 +101,10 @@ public class GameController {
         Button pauseBtn = new Button("Pause");
         Button menuBtn = new Button("Menu");
         
+        // Disable focus traversal for buttons
+        pauseBtn.setFocusTraversable(false);
+        menuBtn.setFocusTraversable(false);
+        
         pauseBtn.setOnAction(e -> togglePause());
         menuBtn.setOnAction(e -> returnToMenu());
         
@@ -112,53 +127,116 @@ public class GameController {
         Label rKey = new Label("R: Reset");
         Label spaceKey = new Label("Space: Pause");
         Label numbersKey = new Label("1-5: Toggle Algorithms");
+        Label clickHint = new Label("Click on maze to focus");
         
         arrowKeys.setStyle("-fx-text-fill: " + toHex(ColorScheme.TEXT_SECONDARY));
         rKey.setStyle("-fx-text-fill: " + toHex(ColorScheme.TEXT_SECONDARY));
         spaceKey.setStyle("-fx-text-fill: " + toHex(ColorScheme.TEXT_SECONDARY));
         numbersKey.setStyle("-fx-text-fill: " + toHex(ColorScheme.TEXT_SECONDARY));
+        clickHint.setStyle("-fx-text-fill: " + toHex(ColorScheme.DESTINATION) + 
+                          "; -fx-font-weight: bold;");
         
         Button compareBtn = new Button("Compare Algorithms");
         compareBtn.setPrefWidth(250);
+        compareBtn.setFocusTraversable(false); // Disable focus traversal
         compareBtn.setOnAction(e -> showComparison());
         
         panel.getChildren().addAll(controlsLabel, arrowKeys, rKey, spaceKey, 
-                                   numbersKey, new Separator(), compareBtn);
+                                   numbersKey, new Separator(), clickHint, compareBtn);
         
         return panel;
     }
     
     private void setupKeyboardControls() {
-        view.setOnKeyPressed(event -> {
-            if (gameState.getCurrentState() != GameState.State.PLAYING) {
-                return;
-            }
-            
-            Position current = gameState.getPlayer().getCurrentPosition();
-            Position next = null;
-            
-            KeyCode code = event.getCode();
-            if (code == KeyCode.UP) {
-                next = new Position(current.getRow() - 1, current.getCol());
-            } else if (code == KeyCode.DOWN) {
-                next = new Position(current.getRow() + 1, current.getCol());
-            } else if (code == KeyCode.LEFT) {
-                next = new Position(current.getRow(), current.getCol() - 1);
-            } else if (code == KeyCode.RIGHT) {
-                next = new Position(current.getRow(), current.getCol() + 1);
-            } else if (code == KeyCode.R) {
-                resetGame();
-            } else if (code == KeyCode.SPACE) {
-                togglePause();
-            }
-            
-            if (next != null && gameState.getMaze().isWalkable(next)) {
-                movePlayer(next);
-            }
+        // CRITICAL: Add key handler to the SCENE, not just the view
+        // This will be set in the calling code where we have access to the scene
+        
+        // Add handler to view as backup
+        view.addEventFilter(javafx.scene.input.KeyEvent.KEY_PRESSED, event -> {
+            handleKeyPress(event);
         });
         
+        // Make view and canvas focusable
         view.setFocusTraversable(true);
-        view.requestFocus();
+        mazeCanvas.setFocusTraversable(true);
+        
+        // Click anywhere to focus
+        view.setOnMouseClicked(e -> {
+            view.requestFocus();
+            System.out.println("View focused"); // Debug
+        });
+        
+        mazeCanvas.setOnMouseClicked(e -> {
+            mazeCanvas.requestFocus();
+            System.out.println("Canvas focused"); // Debug
+        });
+        
+        // Request initial focus
+        javafx.application.Platform.runLater(() -> {
+            view.requestFocus();
+            System.out.println("Initial focus requested");
+        });
+    }
+    
+    private void handleKeyPress(javafx.scene.input.KeyEvent event) {
+        System.out.println("Key pressed: " + event.getCode()); // Debug
+        
+        if (gameState.getCurrentState() != GameState.State.PLAYING) {
+            System.out.println("Game not in PLAYING state: " + gameState.getCurrentState());
+            return;
+        }
+        
+        Position current = gameState.getPlayer().getCurrentPosition();
+        Position next = null;
+        
+        KeyCode code = event.getCode();
+        switch (code) {
+            case UP:
+                next = new Position(current.getRow() - 1, current.getCol());
+                event.consume();
+                System.out.println("UP pressed, moving to: " + next);
+                break;
+            case DOWN:
+                next = new Position(current.getRow() + 1, current.getCol());
+                event.consume();
+                System.out.println("DOWN pressed, moving to: " + next);
+                break;
+            case LEFT:
+                next = new Position(current.getRow(), current.getCol() - 1);
+                event.consume();
+                System.out.println("LEFT pressed, moving to: " + next);
+                break;
+            case RIGHT:
+                next = new Position(current.getRow(), current.getCol() + 1);
+                event.consume();
+                System.out.println("RIGHT pressed, moving to: " + next);
+                break;
+            case R:
+                resetGame();
+                event.consume();
+                System.out.println("Reset game");
+                break;
+            case SPACE:
+                togglePause();
+                event.consume();
+                System.out.println("Toggle pause");
+                break;
+            case ESCAPE:
+                returnToMenu();
+                event.consume();
+                break;
+            default:
+                break;
+        }
+        
+        if (next != null) {
+            if (gameState.getMaze().isWalkable(next)) {
+                movePlayer(next);
+                System.out.println("Player moved to: " + next);
+            } else {
+                System.out.println("Cannot move to: " + next + " (not walkable)");
+            }
+        }
     }
     
     private void movePlayer(Position newPosition) {
@@ -180,6 +258,7 @@ public class GameController {
     
     private void startGameLoop() {
         gameState.startGame();
+        System.out.println("Game loop started, state: " + gameState.getCurrentState());
         
         gameLoop = new Timeline(new KeyFrame(Duration.millis(16), e -> {
             renderer.render(gameState, algorithmsVisible);
@@ -276,5 +355,12 @@ public class GameController {
     
     public BorderPane getView() {
         return view;
+    }
+    
+    /**
+     * Public method to start game loop - called after scene is set
+     */
+    public void start() {
+        startGameLoop();
     }
 }

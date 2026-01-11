@@ -124,7 +124,18 @@ public class SettingsController {
         Scene scene = new Scene(gameCtrl.getView(), 
                               Constants.WINDOW_WIDTH, 
                               Constants.WINDOW_HEIGHT);
+        
+        // CRITICAL: Add scene-level key handler
+        scene.addEventFilter(javafx.scene.input.KeyEvent.KEY_PRESSED, event -> {
+            System.out.println("Scene captured key: " + event.getCode());
+        });
+        
         stage.setScene(scene);
+        
+        // Start game loop AFTER scene is set
+        javafx.application.Platform.runLater(() -> {
+            gameCtrl.start();
+        });
     }
     
     private void saveSettings() {
