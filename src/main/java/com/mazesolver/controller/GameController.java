@@ -321,7 +321,13 @@ public class GameController {
                 gameState.getMaze().getStartPosition(),
                 gameState.getMaze().getDestinations()
             );
-            gameState.addAlgorithmPath(algoName, result.getPath(), result.getNodesExplored());
+            gameState.addAlgorithmResult(algoName, result);
+        }
+        
+        // Calculate composite scores
+        String error = CompositeScoreCalculator.calculateCompositeScores(gameState);
+        if (error != null) {
+            System.out.println("Composite score calculation failed: " + error);
         }
     }
     
@@ -331,18 +337,14 @@ public class GameController {
         }
         
         ComparisonController compCtrl = new ComparisonController(stage, gameState);
-        Scene scene = new Scene(compCtrl.getView(), 
-                              Constants.WINDOW_WIDTH, 
-                              Constants.WINDOW_HEIGHT);
+        Scene scene = new Scene(compCtrl.getView());
         stage.setScene(scene);
     }
     
     private void returnToMenu() {
         gameLoop.stop();
         MainMenuController menuCtrl = new MainMenuController(stage);
-        Scene scene = new Scene(menuCtrl.getView(), 
-                              Constants.WINDOW_WIDTH, 
-                              Constants.WINDOW_HEIGHT);
+        Scene scene = new Scene(menuCtrl.getView());
         stage.setScene(scene);
     }
     

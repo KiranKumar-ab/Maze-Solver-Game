@@ -6,6 +6,7 @@ com/mazesolver/routing/OSPFArea.class
 com/mazesolver/model/Cell$CellType.class
 com/mazesolver/util/MazeFileHandler.class
 com/mazesolver/model/Maze.class
+com/mazesolver/util/CompositeScoreCalculator$1.class
 com/mazesolver/model/Cell.class
 com/mazesolver/util/ScoreManager.class
 com/mazesolver/routing/RoutingEntry.class
@@ -24,6 +25,7 @@ com/mazesolver/algorithm/AlgorithmFactory.class
 com/mazesolver/model/UserScore.class
 com/mazesolver/model/Path.class
 com/mazesolver/algorithm/DFSAlgorithm.class
+com/mazesolver/util/CompositeScoreCalculator.class
 com/mazesolver/view/ColorScheme.class
 com/mazesolver/model/Position.class
 com/mazesolver/routing/RoutingTable.class
@@ -33,5 +35,6 @@ com/mazesolver/algorithm/PathfindingAlgorithm.class
 com/mazesolver/controller/SettingsController.class
 com/mazesolver/model/GameState$State.class
 com/mazesolver/controller/ComparisonController.class
+com/mazesolver/util/CompositeScoreCalculator$ProtocolOverheadMax.class
 com/mazesolver/generator/MazeGenerator.class
 com/mazesolver/util/MazeFileHandler$1.class

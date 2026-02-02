@@ -1,0 +1,9 @@
+/home/kiran/Documents/Java/maze-solver-game/src/test/java/com/mazesolver/util/CompositeScoreCalculatorTest.java
+/home/kiran/Documents/Java/maze-solver-game/src/test/java/com/mazesolver/algorithm/BFSAlgorithmTest.java
+/home/kiran/Documents/Java/maze-solver-game/src/test/java/com/mazesolver/algorithm/DFSAlgorithmTest.java
+/home/kiran/Documents/Java/maze-solver-game/src/test/java/com/mazesolver/algorithm/RIPAlgorithmTest.java
+/home/kiran/Documents/Java/maze-solver-game/src/test/java/com/mazesolver/util/MazeFileHandlerTest.java
+/home/kiran/Documents/Java/maze-solver-game/src/test/java/com/mazesolver/algorithm/AStartAlgorithmTest.java
+/home/kiran/Documents/Java/maze-solver-game/src/test/java/com/mazesolver/generator/MazeGeneratorTest.java
+/home/kiran/Documents/Java/maze-solver-game/src/test/java/com/mazesolver/model/MazeTest.java
+/home/kiran/Documents/Java/maze-solver-game/src/test/java/com/mazesolver/algorithm/OSPFAlgorithmTest.java

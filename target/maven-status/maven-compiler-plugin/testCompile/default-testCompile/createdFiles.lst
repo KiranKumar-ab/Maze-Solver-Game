@@ -1,0 +1,9 @@
+com/mazesolver/generator/MazeGeneratorTest.class
+com/mazesolver/util/CompositeScoreCalculatorTest.class
+com/mazesolver/util/MazeFileHandlerTest.class
+com/mazesolver/algorithm/RIPAlgorithmTest.class
+com/mazesolver/model/MazeTest.class
+com/mazesolver/algorithm/DFSAlgorithmTest.class
+com/mazesolver/algorithm/OSPFAlgorithmTest.class
+com/mazesolver/algorithm/BFSAlgorithmTest.class
+com/mazesolver/algorithm/AStarAlgorithmTest.class

@@ -9,19 +9,23 @@ public class Player {
     private Position currentPosition;
     private final Path traveledPath;
     private final Set<Position> visitedDestinations;
+    private final Set<Position> uniqueCellsVisited; // Track unique cells for composite score
     private int moveCount;
     
     public Player(Position startPosition) {
         this.currentPosition = startPosition;
         this.traveledPath = new Path("Player");
         this.visitedDestinations = new HashSet<>();
+        this.uniqueCellsVisited = new HashSet<>();
         this.moveCount = 0;
         traveledPath.addPosition(startPosition);
+        uniqueCellsVisited.add(startPosition);
     }
     
     public void moveTo(Position newPosition) {
         this.currentPosition = newPosition;
         traveledPath.addPosition(newPosition);
+        uniqueCellsVisited.add(newPosition);
         moveCount++;
     }
     
@@ -35,6 +39,10 @@ public class Player {
     
     public int getMoveCount() {
         return moveCount;
+    }
+    
+    public int getUniqueCellsVisited() {
+        return uniqueCellsVisited.size();
     }
     
     public void visitDestination(Position dest) {
@@ -58,6 +66,8 @@ public class Player {
         this.traveledPath.getPositions().clear();
         this.traveledPath.addPosition(startPosition);
         this.visitedDestinations.clear();
+        this.uniqueCellsVisited.clear();
+        this.uniqueCellsVisited.add(startPosition);
         this.moveCount = 0;
     }
 }

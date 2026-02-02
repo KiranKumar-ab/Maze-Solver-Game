@@ -1,5 +1,6 @@
 package com.mazesolver.model;
 
+import com.mazesolver.algorithm.AlgorithmResult;
 import java.util.*;
 
 /**
@@ -19,15 +20,13 @@ public class GameState {
     private State currentState;
     private long startTime;
     private long elapsedTime;
-    private final Map<String, Path> algorithmPaths;
-    private final Map<String, Integer> algorithmNodesExplored;
+    private final Map<String, AlgorithmResult> algorithmResults; // Store full results
     
     public GameState(Maze maze) {
         this.maze = maze;
         this.player = new Player(maze.getStartPosition());
         this.currentState = State.MENU;
-        this.algorithmPaths = new HashMap<>();
-        this.algorithmNodesExplored = new HashMap<>();
+        this.algorithmResults = new HashMap<>();
     }
     
     public Maze getMaze() { return maze; }
@@ -70,17 +69,25 @@ public class GameState {
         return elapsedTime;
     }
     
-    public void addAlgorithmPath(String algorithmName, Path path, int nodesExplored) {
-        algorithmPaths.put(algorithmName, path);
-        algorithmNodesExplored.put(algorithmName, nodesExplored);
+    public void addAlgorithmResult(String algorithmName, AlgorithmResult result) {
+        algorithmResults.put(algorithmName, result);
     }
     
-    public Map<String, Path> getAlgorithmPaths() {
-        return new HashMap<>(algorithmPaths);
+    public Map<String, AlgorithmResult> getAlgorithmResults() {
+        return new HashMap<>(algorithmResults);
+    }
+    
+    // Legacy methods for backward compatibility with existing UI code
+    public Map<String, com.mazesolver.model.Path> getAlgorithmPaths() {
+        Map<String, com.mazesolver.model.Path> paths = new HashMap<>();
+        algorithmResults.forEach((name, result) -> paths.put(name, result.getPath()));
+        return paths;
     }
     
     public Map<String, Integer> getAlgorithmNodesExplored() {
-        return new HashMap<>(algorithmNodesExplored);
+        Map<String, Integer> nodes = new HashMap<>();
+        algorithmResults.forEach((name, result) -> nodes.put(name, result.getNodesExplored()));
+        return nodes;
     }
     
     public boolean hasCollectedAllDestinations() {
@@ -92,8 +99,8 @@ public class GameState {
         int score = player.getDestinationsVisited() * 100;
         
         // Find best algorithm path length
-        int bestPathLength = algorithmPaths.values().stream()
-            .mapToInt(Path::getLength)
+        int bestPathLength = algorithmResults.values().stream()
+            .mapToInt(result -> result.getPath().getLength())
             .min()
             .orElse(player.getMoveCount());
         
@@ -115,7 +122,6 @@ public class GameState {
         currentState = State.MENU;
         startTime = 0;
         elapsedTime = 0;
-        algorithmPaths.clear();
-        algorithmNodesExplored.clear();
+        algorithmResults.clear();
     }
 }

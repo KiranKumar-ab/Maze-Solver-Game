@@ -1,6 +1,7 @@
 /home/kiran/Documents/Java/maze-solver-game/src/main/java/com/mazesolver/model/Path.java
 /home/kiran/Documents/Java/maze-solver-game/src/main/java/com/mazesolver/view/ColorScheme.java
 /home/kiran/Documents/Java/maze-solver-game/src/main/java/com/mazesolver/algorithm/OSPFAlgorithm.java
+/home/kiran/Documents/Java/maze-solver-game/src/main/java/com/mazesolver/util/CompositeScoreCalculator.java
 /home/kiran/Documents/Java/maze-solver-game/src/main/java/com/mazesolver/algorithm/AlgorithmResult.java
 /home/kiran/Documents/Java/maze-solver-game/src/main/java/com/mazesolver/model/Cell.java
 /home/kiran/Documents/Java/maze-solver-game/src/main/java/com/mazesolver/util/Constants.java
