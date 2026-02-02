@@ -18,12 +18,12 @@
 /home/kiran/Documents/Java/maze-solver-game/src/main/java/com/mazesolver/algorithm/RIPAlgorithm.java
 /home/kiran/Documents/Java/maze-solver-game/src/main/java/com/mazesolver/algorithm/AlgorithmFactory.java
 /home/kiran/Documents/Java/maze-solver-game/src/main/java/com/mazesolver/routing/OSPFNode.java
+/home/kiran/Documents/Java/maze-solver-game/src/main/java/com/mazesolver/util/MazeFileHandler.java
 /home/kiran/Documents/Java/maze-solver-game/src/main/java/com/mazesolver/model/UserScore.java
 /home/kiran/Documents/Java/maze-solver-game/src/main/java/com/mazesolver/MazeApplication.java
 /home/kiran/Documents/Java/maze-solver-game/src/main/java/com/mazesolver/algorithm/DFSAlgorithm.java
 /home/kiran/Documents/Java/maze-solver-game/src/main/java/com/mazesolver/generator/RecursiveBacktracker.java
 /home/kiran/Documents/Java/maze-solver-game/src/main/java/com/mazesolver/model/Player.java
-/home/kiran/Documents/Java/maze-solver-game/src/main/java/com/mazesolver/generator/MazeFileHandler.java
 /home/kiran/Documents/Java/maze-solver-game/src/main/java/com/mazesolver/routing/RoutingEntry.java
 /home/kiran/Documents/Java/maze-solver-game/src/main/java/com/mazesolver/routing/OSPFArea.java
 /home/kiran/Documents/Java/maze-solver-game/src/main/java/com/mazesolver/controller/SettingsController.java
