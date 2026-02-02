@@ -43,7 +43,7 @@ public class Constants {
     public static final String ALGO_ASTAR = "A*";
     public static final String ALGO_BFS = "BFS";
     public static final String ALGO_DFS = "DFS";
-    public static final String ALGO_RIP = "RIP";
+//    public static final String ALGO_RIP = "RIP";
     public static final String ALGO_OSPF = "OSPF";
     
     private Constants() {

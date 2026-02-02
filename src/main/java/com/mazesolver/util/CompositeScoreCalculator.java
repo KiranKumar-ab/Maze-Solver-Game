@@ -88,15 +88,15 @@ public class CompositeScoreCalculator {
                                                     AlgorithmResult result,
                                                     ProtocolOverheadMax maxValues) {
         // Non-protocol algorithms have zero overhead
-        if (!algorithmName.equals(Constants.ALGO_RIP) && !algorithmName.equals(Constants.ALGO_OSPF)) {
+        if (!algorithmName.equals(Constants.ALGO_OSPF)) {
             return 0.0;
         }
-        
-        if (algorithmName.equals(Constants.ALGO_RIP)) {
-            return calculateRIPOverhead(result, maxValues);
-        } else {
+//        
+//        if (algorithmName.equals(Constants.ALGO_RIP)) {
+//            return calculateRIPOverhead(result, maxValues);
+//        } else {
             return calculateOSPFOverhead(result, maxValues);
-        }
+//        }
     }
     
     /**
@@ -207,23 +207,23 @@ public class CompositeScoreCalculator {
             String algoName = entry.getKey();
             AlgorithmResult result = entry.getValue();
             
-            if (algoName.equals(Constants.ALGO_RIP)) {
-                Object iterationsObj = result.getData("iterations");
-                @SuppressWarnings("unchecked")
-                Map<Position, RoutingTable> tablesObj = 
-                    (Map<Position, RoutingTable>) result.getData("routingTables");
-                
-                if (iterationsObj != null) {
-                    max.ripIterationsMax = Math.max(max.ripIterationsMax, (Integer) iterationsObj);
-                }
-                
-                if (tablesObj != null) {
-                    for (RoutingTable table : tablesObj.values()) {
-                        max.ripTableSizeMax = Math.max(max.ripTableSizeMax, table.size());
-                    }
-                }
-            }
-            
+//            if (algoName.equals(Constants.ALGO_RIP)) {
+//                Object iterationsObj = result.getData("iterations");
+//                @SuppressWarnings("unchecked")
+//                Map<Position, RoutingTable> tablesObj = 
+//                    (Map<Position, RoutingTable>) result.getData("routingTables");
+//                
+//                if (iterationsObj != null) {
+//                    max.ripIterationsMax = Math.max(max.ripIterationsMax, (Integer) iterationsObj);
+//                }
+//                
+//                if (tablesObj != null) {
+//                    for (RoutingTable table : tablesObj.values()) {
+//                        max.ripTableSizeMax = Math.max(max.ripTableSizeMax, table.size());
+//                    }
+//                }
+//            }
+//            
             if (algoName.equals(Constants.ALGO_OSPF)) {
                 @SuppressWarnings("unchecked")
                 Map<Position, Map<Position, Position>> spfTreesObj = 

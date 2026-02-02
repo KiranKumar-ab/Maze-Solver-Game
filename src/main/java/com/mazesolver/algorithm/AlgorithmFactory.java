@@ -16,7 +16,7 @@ public class AlgorithmFactory {
             case Constants.ALGO_ASTAR -> new AStarAlgorithm();
             case Constants.ALGO_BFS -> new BFSAlgorithm();
             case Constants.ALGO_DFS -> new DFSAlgorithm();
-            case Constants.ALGO_RIP -> new RIPAlgorithm();
+//            case Constants.ALGO_RIP -> new RIPAlgorithm();
             case Constants.ALGO_OSPF -> new OSPFAlgorithm();
             default -> throw new IllegalArgumentException("Unknown algorithm: " + algorithmName);
         };
@@ -30,7 +30,7 @@ public class AlgorithmFactory {
             Constants.ALGO_ASTAR,
             Constants.ALGO_BFS,
             Constants.ALGO_DFS,
-            Constants.ALGO_RIP,
+//            Constants.ALGO_RIP,
             Constants.ALGO_OSPF
         };
     }

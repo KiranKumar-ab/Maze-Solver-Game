@@ -1,0 +1,13 @@
+The application is running smoothly. As a Software developer debug this
+
+1. Composite score is greater than 100
+
+2. RIP node Path length and nodes explored is 1
+
+3. Scores are: RIP(since its nodes explored and path length is 1) Composite score: 255294.12, Player composite score: 10240.49, A*: 8740.49, BFS: 9816.99, DFS: 7567.39, OSPF: 8235.29
+
+4. Window size changes to different window sizes every time a different menu is opened. I want window size to use the one specified in constants for all the menus. Without making changes in the artifacts tell me where to change this in each file
+
+This is when run 10*10 maze with 3 destinations
+
+Are there any other clarifications

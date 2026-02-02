@@ -126,7 +126,7 @@ public class GameController {
         Label arrowKeys = new Label("Arrow Keys: Move");
         Label rKey = new Label("R: Reset");
         Label spaceKey = new Label("Space: Pause");
-        Label numbersKey = new Label("1-5: Toggle Algorithms");
+        Label numbersKey = new Label("1-4: Toggle Algorithms");
         Label clickHint = new Label("Click on maze to focus");
         
         arrowKeys.setStyle("-fx-text-fill: " + toHex(ColorScheme.TEXT_SECONDARY));
@@ -337,14 +337,18 @@ public class GameController {
         }
         
         ComparisonController compCtrl = new ComparisonController(stage, gameState);
-        Scene scene = new Scene(compCtrl.getView());
+        Scene scene = new Scene(compCtrl.getView(),
+				Constants.WINDOW_WIDTH,
+				Constants.WINDOW_HEIGHT);
         stage.setScene(scene);
     }
     
     private void returnToMenu() {
         gameLoop.stop();
         MainMenuController menuCtrl = new MainMenuController(stage);
-        Scene scene = new Scene(menuCtrl.getView());
+        Scene scene = new Scene(menuCtrl.getView(),
+				Constants.WINDOW_WIDTH,
+				Constants.WINDOW_HEIGHT);;
         stage.setScene(scene);
     }
     

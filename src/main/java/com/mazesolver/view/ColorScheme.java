@@ -52,7 +52,7 @@ public class ColorScheme {
             case "A*" -> ASTAR_PATH;
             case "BFS" -> BFS_PATH;
             case "DFS" -> DFS_PATH;
-            case "RIP" -> RIP_PATH;
+//            case "RIP" -> RIP_PATH;
             case "OSPF" -> OSPF_PATH;
             default -> TEXT_PRIMARY;
         };

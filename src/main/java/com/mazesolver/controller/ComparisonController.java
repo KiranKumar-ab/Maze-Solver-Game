@@ -246,7 +246,9 @@ public class ComparisonController {
     
     private void playAgain() {
         SettingsController settingsCtrl = new SettingsController(stage, true);
-        Scene scene = new Scene(settingsCtrl.getView());
+        Scene scene = new Scene(settingsCtrl.getView(),
+				Constants.WINDOW_WIDTH,
+				Constants.WINDOW_HEIGHT);
         stage.setScene(scene);
     }
     
