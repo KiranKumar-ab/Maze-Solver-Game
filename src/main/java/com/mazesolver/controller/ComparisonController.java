@@ -254,7 +254,9 @@ public class ComparisonController {
     
     private void returnToMenu() {
         MainMenuController menuCtrl = new MainMenuController(stage);
-        Scene scene = new Scene(menuCtrl.getView());
+        Scene scene = new Scene(menuCtrl.getView(),
+        						Constants.WINDOW_WIDTH,
+        						Constants.WINDOW_HEIGHT);
         stage.setScene(scene);
     }
     

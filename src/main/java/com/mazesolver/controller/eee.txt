@@ -55,6 +55,27 @@ public class GameController {
         System.out.println("Game state: " + gameState.getCurrentState());
     }
     
+    /**
+     * Constructor for loading a pre-existing maze
+     */
+    public GameController(Stage stage, Maze loadedMaze) {
+        this.stage = stage;
+        this.gameState = new GameState(loadedMaze);
+        
+        int mazeSize = loadedMaze.getRows();
+        this.mazeCanvas = new Canvas(mazeSize * Constants.TILE_SIZE, 
+                                     mazeSize * Constants.TILE_SIZE);
+        this.renderer = new MazeRenderer(mazeCanvas);
+        
+        this.view = createView();
+        setupKeyboardControls();
+        
+        System.out.println("GameController initialized with loaded maze");
+        System.out.println("Maze size: " + mazeSize + "x" + mazeSize);
+        System.out.println("Start position: " + loadedMaze.getStartPosition());
+        System.out.println("Destinations: " + loadedMaze.getDestinations().size());
+    }
+    
     private BorderPane createView() {
         BorderPane root = new BorderPane();
         root.setStyle("-fx-background-color: " + toHex(ColorScheme.BACKGROUND));

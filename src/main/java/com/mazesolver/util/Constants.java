@@ -10,8 +10,8 @@ public class Constants {
     public static final String VERSION = "1.0.0";
     
     // Window dimensions
-    public static final int WINDOW_WIDTH = 1368;
-    public static final int WINDOW_HEIGHT = 745;
+    public static final int WINDOW_WIDTH = 1367;
+    public static final int WINDOW_HEIGHT = 747;
     
     // Maze rendering
     public static final int TILE_SIZE = 50;

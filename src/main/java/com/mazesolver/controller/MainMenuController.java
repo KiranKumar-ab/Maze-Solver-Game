@@ -7,6 +7,8 @@ import javafx.stage.Stage;
 import javafx.scene.Scene;
 import com.mazesolver.view.ColorScheme;
 import com.mazesolver.util.Constants;
+import com.mazesolver.util.MazeFileHandler;
+import com.mazesolver.model.Maze;
 
 /**
  * Controller for main menu screen
@@ -40,20 +42,21 @@ public class MainMenuController {
         Button newGameBtn = createButton("New Game");
         Button loadMazeBtn = createButton("Load Maze");
         Button settingsBtn = createButton("Settings");
-        Button highScoresBtn = createButton("High Scores");
+//        Button highScoresBtn = createButton("High Scores");
         Button exitBtn = createButton("Exit");
         
         newGameBtn.setOnAction(e -> startNewGame());
         loadMazeBtn.setOnAction(e -> loadMaze());
         settingsBtn.setOnAction(e -> openSettings());
-        highScoresBtn.setOnAction(e -> showHighScores());
+//        highScoresBtn.setOnAction(e -> showHighScores());
         exitBtn.setOnAction(e -> stage.close());
         
         VBox buttonBox = new VBox(15);
         buttonBox.setAlignment(Pos.CENTER);
-        buttonBox.getChildren().addAll(newGameBtn, loadMazeBtn, settingsBtn, 
-                                       highScoresBtn, exitBtn);
-        
+//        buttonBox.getChildren().addAll(newGameBtn, loadMazeBtn, settingsBtn, 
+//                                       highScoresBtn, exitBtn);
+	buttonBox.getChildren().addAll(newGameBtn, loadMazeBtn, settingsBtn, exitBtn);
+
         root.getChildren().addAll(title, subtitle, buttonBox);
         return root;
     }
@@ -80,12 +83,45 @@ public class MainMenuController {
     }
     
     private void loadMaze() {
-        // Show file chooser or maze list
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Load Maze");
-        alert.setHeaderText("Load Maze Feature");
-        alert.setContentText("Maze loading will be implemented here");
-        alert.showAndWait();
+	// File chooser for maze selection
+        javafx.stage.FileChooser fileChooser = new javafx.stage.FileChooser();
+        fileChooser.setTitle("Load Maze");
+        
+        // Set initial directory to sample mazes
+        java.io.File initialDir = new java.io.File(Constants.MAZES_DIR);
+        if (initialDir.exists() && initialDir.isDirectory()) {
+            fileChooser.setInitialDirectory(initialDir);
+        }
+        
+        // Filter for .txt files only
+        javafx.stage.FileChooser.ExtensionFilter txtFilter = 
+            new javafx.stage.FileChooser.ExtensionFilter("Maze Files (*.txt)", "*.txt");
+        fileChooser.getExtensionFilters().add(txtFilter);
+        
+        // Show file chooser
+        java.io.File selectedFile = fileChooser.showOpenDialog(stage);
+        
+        if (selectedFile != null) {
+            try {
+                // Load maze from file
+                Maze loadedMaze = MazeFileHandler.loadMaze(selectedFile.getName());
+                
+                // Start game directly with loaded maze
+                GameController gameCtrl = new GameController(stage, loadedMaze);
+                Scene scene = new Scene(gameCtrl.getView(), 
+                                      Constants.WINDOW_WIDTH, 
+                                      Constants.WINDOW_HEIGHT);
+                stage.setScene(scene);
+                
+                // Start game loop
+                javafx.application.Platform.runLater(() -> {
+                    gameCtrl.start();
+                });
+                
+            } catch (Exception e) {
+                System.out.println("Error opening file: " + selectedFile.getName());
+            }
+        }
     }
     
     private void openSettings() {
